@@ -60,29 +60,66 @@ body.mobile-only .notice.light{display:none}
 <div id="gate">
   <div class="gate-box">
     <div class="gate-title">闪小米五行珠宝设计助手</div>
-    <div class="gate-sub">请输入访问密码</div>
-    <input id="gate-pwd" type="password" placeholder="请输入密码" autocomplete="off" />
-    <button id="gate-btn">进入</button>
+    <div class="gate-sub" id="gate-sub">正在验证访问资格…</div>
+    <input id="gate-pwd" type="password" inputmode="numeric" placeholder="请输入老师发你的5位数字" autocomplete="off" disabled />
+    <button id="gate-btn" disabled>进入</button>
     <div class="gate-err" id="gate-err">密码错误，请重试</div>
+    <div class="gate-err" id="gate-loaderr">访问名单加载失败，请检查网络后重试</div>
   </div>
 </div>
 <script>
 (function(){
   var KEY = 'shanxiaomi1';
   var gate = document.getElementById('gate');
-  if (localStorage.getItem('sx_gate_ok') === '1') { gate.style.display = 'none'; return; }
+  var sub = document.getElementById('gate-sub');
+  var inp = document.getElementById('gate-pwd');
+  var btn = document.getElementById('gate-btn');
+  var err = document.getElementById('gate-err');
+  var lerr = document.getElementById('gate-loaderr');
+  var list = null;
+  function has(p){ return !!list && Object.prototype.hasOwnProperty.call(list, p); }
+  function unlock(){ gate.style.display = 'none'; }
+  function hideErr(){ err.style.display = 'none'; lerr.style.display = 'none'; }
+  function fail(msg){ hideErr(); err.textContent = msg; err.style.display = 'block'; inp.value = ''; inp.focus(); }
   function check(){
-    var v = document.getElementById('gate-pwd').value;
-    if (v.trim() === KEY) {
-      try { localStorage.setItem('sx_gate_ok','1'); } catch(e){}
-      gate.style.display = 'none';
-    } else {
-      document.getElementById('gate-pwd').value = '';
-      document.getElementById('gate-err').style.display = 'block';
+    var v = (inp.value || '').trim();
+    if(!v){ return fail('请输入密码'); }
+    if(has(v) || (!list && v === KEY)){
+      try { localStorage.setItem('sx_pwd', v); } catch(e){}
+      unlock(); return;
     }
+    fail(list ? '密码不存在，请向老师确认' : '密码错误，请重试');
   }
-  document.getElementById('gate-btn').addEventListener('click', check);
-  document.getElementById('gate-pwd').addEventListener('keydown', function(e){ if(e.key==='Enter') check(); });
+  function enable(){
+    inp.disabled = false; btn.disabled = false;
+    btn.addEventListener('click', check);
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') check(); });
+    inp.focus();
+  }
+  function checkSaved(){
+    var saved = null;
+    try { saved = localStorage.getItem('sx_pwd'); } catch(e){}
+    if(saved && (has(saved) || (!list && saved === KEY))){ unlock(); }
+  }
+  function bind(){ hideErr(); enable(); sub.textContent = list ? '请输入老师发给你的专属密码（5位数字）' : '请输入访问密码'; checkSaved(); }
+  function loadFail(){ hideErr(); lerr.style.display = 'block'; enable(); checkSaved(); }
+  try { localStorage.removeItem('sx_gate_ok'); } catch(e){}
+  if(typeof fetch === 'function'){
+    fetch('keys.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(j){
+        var u = (j && j.users) || [];
+        list = {};
+        for(var i=0;i<u.length;i++){
+          if(u[i] && u[i].pwd){
+            var p = String(u[i].pwd).trim();
+            if(p) list[p] = u[i].name || u[i].id || '';
+          }
+        }
+        bind();
+      })
+      .catch(loadFail);
+  } else { bind(); }
 })();
 </script><div id="root"></div><noscript>请使用启用JavaScript的浏览器打开此工具。</noscript><script>"use strict";(()=>{var ac=Object.create;var Nl=Object.defineProperty;var tc=Object.getOwnPropertyDescriptor;var uc=Object.getOwnPropertyNames;var nc=Object.getPrototypeOf,ic=Object.prototype.hasOwnProperty;var sa=(e,a)=>()=>{try{return a||e((a={exports:{}}).exports,a),a.exports}catch(t){throw a=0,t}};var lc=(e,a,t,u)=>{if(a&&typeof a=="object"||typeof a=="function")for(let n of uc(a))!ic.call(e,n)&&n!==t&&Nl(e,n,{get:()=>a[n],enumerable:!(u=tc(a,n))||u.enumerable});return e};var va=(e,a,t)=>(t=e!=null?ac(nc(e)):{},lc(a||!e||!e.__esModule?Nl(t,"default",{value:e,enumerable:!0}):t,e));var Xl=sa(Fe=>{"use strict";/**
  * @license React
