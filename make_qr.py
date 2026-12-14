@@ -6,7 +6,7 @@ import json, os, qrcode
 from qrcode.constants import ERROR_CORRECT_M
 from PIL import Image, ImageDraw, ImageFont
 
-BASE = "https://625688606-123.github.io/shanxiaomi-wuxing/"
+BASE = "https://shanxiaomi-wuxing.app.workbuddy.host/?sharecode=LB4WTSTLMX&"
 OUT  = "专属二维码"
 INK  = (19, 62, 52)      # 深绿
 BG   = (251, 247, 240)   # 米白
