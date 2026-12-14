@@ -19,9 +19,9 @@ def icon(size, out, bg=DEEP, ratio=0.80, ring=False):
         d.ellipse([int(size*0.035),int(size*0.035),size-int(size*0.035)-1,size-int(size*0.035)-1], outline=GOLD+(255,), width=w)
     canvas.convert('RGB').save(out,'PNG',optimize=True)
 
-icon(512,'icon-512.png')
-icon(192,'icon-192.png')
-icon(180,'apple-touch-icon.png')
-icon(512,'icon-maskable-512.png', bg=DEEP, ratio=0.66, ring=True)
-for f in ['icon-512.png','icon-192.png','apple-touch-icon.png','icon-maskable-512.png']:
+icon(512,'app-icon-512.png')
+icon(192,'app-icon-192.png')
+icon(180,'app-icon-180.png')
+icon(512,'app-icon-maskable-512.png', bg=DEEP, ratio=0.66, ring=True)
+for f in ['app-icon-512.png','app-icon-192.png','app-icon-180.png','app-icon-maskable-512.png']:
     im=Image.open(f); print(f"{f:26s} {str(im.size):12s} {os.path.getsize(f)//1024}KB")
