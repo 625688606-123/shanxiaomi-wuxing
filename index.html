@@ -46,7 +46,29 @@ body.mobile-only .bar-row{grid-template-columns:20px minmax(0,1fr) 18px 32px;gap
 body.mobile-only .bar-row>span{font-size:10px}
 body.mobile-only .design-settings,body.mobile-only .design-results,body.mobile-only .export-panel,body.mobile-only .rulebook,body.mobile-only footer{display:none!important}
 body.mobile-only .notice.light{display:none}
-.guide-panel{margin-top:22px;}.guide-panel h3{margin:14px 0 10px;font-size:18px;}.guide-lead{font-size:15px;line-height:1.85;color:var(--ink);margin:0 0 10px;}.guide-sum{font-size:14px;line-height:1.8;color:var(--green);background:#f3f7f4;border-left:3px solid var(--green);padding:11px 14px;border-radius:0 8px 8px 0;margin:0 0 6px;}.guide-details{margin-top:14px;}.guide-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px;}.guide-card{background:#fffef9;border:1px solid var(--line);border-radius:10px;padding:14px 16px;}.guide-card b{font-size:17px;color:var(--gold);margin-right:8px;}.gc-trait{font-size:13px;color:var(--muted);letter-spacing:.04em;}.guide-card p{font-size:14px;line-height:1.8;margin:7px 0 0;color:var(--ink);}.gc-mat{font-size:13px;color:var(--muted)!important;}.guide-h4{font-size:14px;color:var(--muted);margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);}body.mobile-only .guide-grid{grid-template-columns:1fr;}@media(min-width:760px){.guide-grid{grid-template-columns:1fr 1fr;}}</style><style>
+.guide-panel{margin-top:22px;}.guide-panel h3{margin:14px 0 10px;font-size:18px;}.guide-lead{font-size:15px;line-height:1.85;color:var(--ink);margin:0 0 10px;}.guide-sum{font-size:14px;line-height:1.8;color:var(--green);background:#f3f7f4;border-left:3px solid var(--green);padding:11px 14px;border-radius:0 8px 8px 0;margin:0 0 6px;}.guide-details{margin-top:14px;}.guide-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px;}.guide-card{background:#fffef9;border:1px solid var(--line);border-radius:10px;padding:14px 16px;}.guide-card b{font-size:17px;color:var(--gold);margin-right:8px;}.gc-trait{font-size:13px;color:var(--muted);letter-spacing:.04em;}.guide-card p{font-size:14px;line-height:1.8;margin:7px 0 0;color:var(--ink);}.gc-mat{font-size:13px;color:var(--muted)!important;}.guide-h4{font-size:14px;color:var(--muted);margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);}body.mobile-only .guide-grid{grid-template-columns:1fr;}@media(min-width:760px){.guide-grid{grid-template-columns:1fr 1fr;}}
+.sx-lead{margin:22px 0 10px;background:#fffef9;border:1px solid var(--line);border-radius:12px;padding:24px 26px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#133e34}
+.sx-lead .sx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.sx-lead .sx-step{color:#9b742e;font-size:14px;letter-spacing:.08em}
+.sx-lead .sx-meta{color:#68736c;font-size:12px}
+.sx-lead h3{margin:0 0 6px;font-size:17px;color:#133e34}
+.sx-lead .sx-tip{font-size:13px;color:#68736c;margin:0 0 16px}
+.sx-lead .sx-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.sx-lead label{display:block;font-size:13px;color:#68736c;margin-bottom:12px}
+.sx-lead input,.sx-lead select,.sx-lead textarea{width:100%;margin-top:6px;padding:11px 12px;font-size:15px;font-family:inherit;color:#133e34;background:#fff;border:1px solid #deded2;border-radius:8px;box-sizing:border-box}
+.sx-lead textarea{resize:vertical;min-height:64px;line-height:1.6}
+.sx-lead input:focus,.sx-lead select:focus,.sx-lead textarea:focus{outline:none;border-color:#B8952A}
+.sx-lead .sx-btn{width:100%;padding:13px;font-size:16px;font-weight:600;color:#fff;background:#8B1A1A;border:none;border-radius:10px;cursor:pointer;margin-top:4px}
+.sx-lead .sx-btn:active{background:#B8952A}
+.sx-lead .sx-msg{font-size:13px;margin:12px 0 0;padding:11px 14px;border-radius:8px;display:none;line-height:1.7}
+.sx-lead .sx-msg.on{display:block}
+.sx-lead .sx-msg.ok{background:#EAF3DE;color:#3B6D11}
+.sx-lead .sx-msg.err{background:#FCEBEB;color:#A32D2D}
+.sx-lead .sx-msg b{display:block;margin-bottom:4px}
+.sx-lead .sx-msg pre{white-space:pre-wrap;word-break:break-all;margin:8px 0 0;font-size:12px;background:#fff;padding:9px;border-radius:6px;border:1px solid #deded2;font-family:inherit;color:#133e34}
+body.mobile-only .sx-lead .sx-row{grid-template-columns:1fr}
+@media print{.sx-lead{display:none!important}}
+</style><style>
 #gate{position:fixed;inset:0;z-index:99999;background:#FBF7F0;display:flex;align-items:center;justify-content:center;font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;}
 #gate .gate-box{background:#fff;border:3px solid #B8952A;border-radius:18px;padding:40px 32px;width:84%;max-width:340px;box-shadow:0 10px 40px rgba(184,149,42,.28);text-align:center;}
 #gate .gate-title{color:#B8952A;font-size:22px;font-weight:700;margin-bottom:6px;}
@@ -308,6 +330,110 @@ ${c.layout}
     bar.appendChild(tip); bar.appendChild(close);
     document.body.appendChild(bar);
   }, 4500);
+})();
+</script>
+
+<script>
+(function(){
+  var WEBHOOK = "";            /* 留资推送地址：企业微信群机器人 / 飞书机器人 的 Webhook。留空则走剪贴板兜底 */
+  var BRAND = "闪小米 · 五行珠宝设计助手";
+  var TOPICS = ["五行定制建议","预约沙龙活动","训练营课程","其他咨询"];
+  var ID="sx_lead", built=false, timer=null;
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m];});}
+  function grab(){
+    try{
+      var p=document.querySelector(".preference-row");
+      if(!p) return "";
+      var t=p.textContent||"";
+      var m=t.match(/喜用元素【喜用神】(.{0,40}?)忌用元素/);
+      return m? ("喜用："+m[1].replace(/\s+/g," ").trim()) : "";
+    }catch(e){return "";}
+  }
+  function copy(txt){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt).then(function(){return true;}).catch(function(){return legacy();});
+    }
+    return Promise.resolve(legacy());
+    function legacy(){
+      try{
+        var ta=document.createElement("textarea");
+        ta.value=txt; ta.setAttribute("style","position:fixed;left:-9999px;top:0");
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var ok=document.execCommand("copy"); document.body.removeChild(ta);
+        return ok;
+      }catch(e){return false;}
+    }
+  }
+  function build(){
+    if(built) return; built=true;
+    var sec=document.createElement("section");
+    sec.id=ID; sec.className="sx-lead"; sec.setAttribute("style","display:none");
+    var opts=TOPICS.map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>';}).join("");
+    sec.innerHTML=
+      '<div class="sx-top"><span class="sx-step">下一步 · 预约与咨询</span><span class="sx-meta">留下联系方式，我们回复你</span></div>'+
+      '<h3>想更深入聊聊你的五行？</h3>'+
+      '<p class="sx-tip">留下联系方式，拿到你的方案后我们会进一步说明，并回复沙龙、课程与定制安排。</p>'+
+      '<div class="sx-row">'+
+        '<label>称呼<input id="sx_lead_name" type="text" placeholder="怎么称呼你（选填）" autocomplete="name"></label>'+
+        '<label>想了解<select id="sx_lead_topic">'+opts+'</select></label>'+
+      '</div>'+
+      '<label>联系方式<input id="sx_lead_contact" type="text" placeholder="手机号或微信号，方便我们联系你" autocomplete="tel"></label>'+
+      '<label>留言<textarea id="sx_lead_note" rows="3" placeholder="想说的话，比如想做的品类、使用场景、预算意向（选填）"></textarea></label>'+
+      '<button class="sx-btn" id="sx_lead_submit" type="button">提交，联系闪小米</button>'+
+      '<div class="sx-msg" id="sx_lead_msg"></div>';
+    var host=document.querySelector(".workspace")||document.body;
+    var wrap=document.createElement("div");
+    wrap.className="sx-lead-wrap";
+    wrap.setAttribute("style","max-width:1180px;margin:0 auto;padding:0 20px");
+    wrap.appendChild(sec);
+    host.appendChild(wrap);
+    sec.querySelector("#sx_lead_submit").onclick=submit;
+  }
+  function show(){
+    build();
+    var sec=document.getElementById(ID);
+    if(!sec) return;
+    var ok=!!document.querySelector(".chart-panel");
+    sec.setAttribute("style", ok?"":"display:none");
+  }
+  function submit(){
+    var name=(document.getElementById("sx_lead_name").value||"").trim();
+    var contact=(document.getElementById("sx_lead_contact").value||"").trim();
+    var topic=document.getElementById("sx_lead_topic").value;
+    var note=(document.getElementById("sx_lead_note").value||"").trim();
+    var box=document.getElementById("sx_lead_msg");
+    if(!contact){ box.className="sx-msg err on"; box.innerHTML="<b>还差一点</b>请填写手机号或微信号，方便我们联系你。"; return; }
+    var lines=["【"+BRAND+" · 咨询留言】"];
+    if(name) lines.push("称呼："+name);
+    lines.push("联系方式："+contact);
+    lines.push("想了解："+topic);
+    var g=grab(); if(g) lines.push(g);
+    if(note) lines.push("留言："+note);
+    var txt=lines.join("\n");
+    var done=function(pushed){
+      box.className="sx-msg "+(pushed?"ok":"ok")+" on";
+      box.innerHTML="<b>"+(pushed?"已收到，我们尽快联系你":"信息已生成")+"</b>"+
+        (pushed?"":"请把下面的内容复制给老师，我们就会看到～")+
+        "<pre>"+esc(txt)+"</pre>";
+      copy(txt);
+    };
+    if(WEBHOOK){
+      fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({msgtype:"text",text:{content:txt}})})
+        .then(function(r){done(r.ok);})
+        .catch(function(){copy(txt);done(false);});
+    } else { copy(txt); done(false); }
+  }
+  function init(){
+    build(); show();
+    if(window.MutationObserver){
+      var mo=new MutationObserver(function(){show();});
+      var root=document.getElementById("root");
+      if(root) mo.observe(root,{childList:true,subtree:true});
+    }
+    timer=setInterval(show,2000);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
 </script>
 </body></html>
