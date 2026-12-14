@@ -1,45 +1,42 @@
 # -*- coding: utf-8 -*-
-from PIL import Image, ImageDraw, ImageFont
+"""由无水印原图生成 PWA 图标。
+   source : share-cover-clean.png —— share-cover.png 的水印修复版（右下角用左下角同尺寸纹理镜像填充 + 羽化）
+   小尺寸用更紧的裁切，让五颗宝石的颜色在 48px 下仍可分辨。"""
+from PIL import Image, ImageEnhance, ImageDraw
 import os
 
-GOLD=(184,149,42); DEEP=(139,26,26); CREAM=(251,247,240)
-ELE={'木':(49,115,93),'火':(173,81,67),'土':(154,116,48),'金':(160,165,168),'水':(62,104,136)}
+SRC='share-cover-clean.png'
+GOLD=(184,149,42); CREAM=(251,247,240)
+base=Image.open(SRC).convert('RGB')
+B=base.size[0]
 
-def font(path,size,idx=0):
-    try: return ImageFont.truetype(path,size,index=idx)
-    except Exception: return ImageFont.truetype("/System/Library/Fonts/STHeiti Medium.ttc",size)
+def art(crop_ratio, size, small=False):
+    c=int(B*crop_ratio); o=(B-c)//2
+    im=base.crop((o,o,o+c,o+c)).resize((size,size), Image.LANCZOS)
+    if small:
+        im=ImageEnhance.Contrast(im).enhance(1.08)
+        im=ImageEnhance.Color(im).enhance(1.14)
+        im=ImageEnhance.Sharpness(im).enhance(1.30)
+    return im
 
-def build(size, out, maskable=False):
-    S=size*4  # 超采样
-    img=Image.new('RGB',(S,S),DEEP)
-    d=ImageDraw.Draw(img)
-    pad = S*0.14 if maskable else S*0.06
-    # 双层金环
-    d.ellipse([pad,pad,S-pad,S-pad], outline=GOLD, width=int(S*(0.030 if maskable else 0.042)))
-    p2=pad+S*0.035
-    d.ellipse([p2,p2,S-p2,S-p2], outline=(212,178,92), width=max(2,int(S*0.010)))
-    # 中心「闪」
-    fs=int(S*(0.42 if maskable else 0.45))
-    f=font("/System/Library/Fonts/Supplemental/Songti.ttc", fs)
-    while True:
-        bb=d.textbbox((0,0),"闪",font=f)
-        if bb[2]-bb[0] <= S*0.56: break
-        fs=int(fs*0.92); f=font("/System/Library/Fonts/Supplemental/Songti.ttc", fs)
-    bb=d.textbbox((0,0),"闪",font=f)
-    d.text(((S-(bb[2]-bb[0]))/2-bb[0], S*0.255-bb[1]),"闪",font=f,fill=GOLD)
-    # 五行五色圆点
-    r=S*0.037; gap=S*0.122; y=S*0.795; cx=S/2
-    order=['木','火','土','金','水']
-    for i,k in enumerate(order):
-        x=cx+(i-2)*gap
-        d.ellipse([x-r,y-r,x+r,y+r], fill=ELE[k])
-    img=img.resize((size,size), Image.LANCZOS)
-    img.save(out, "PNG", optimize=True)
-    return out
+def plain(crop_ratio, size, out, small=None):
+    small = (size<=256) if small is None else small
+    im=art(crop_ratio,size,small)
+    im.quantize(colors=256, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG).save(out,'PNG',optimize=True)
 
-build(512,'icon-512.png')
-build(192,'icon-192.png')
-build(180,'apple-touch-icon.png')
-build(512,'icon-maskable-512.png', maskable=True)
+def maskable(size, out, crop=0.74, ratio=0.76):
+    canvas=Image.new('RGB',(size,size),CREAM)
+    inner=int(size*ratio)
+    a=art(crop, inner, True)
+    a=a.quantize(colors=256, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG)
+    canvas.paste(a,((size-inner)//2,(size-inner)//2))
+    d=ImageDraw.Draw(canvas); w=max(2,int(size*0.010))
+    d.ellipse([int(size*0.035),int(size*0.035),size-int(size*0.035)-1,size-int(size*0.035)-1],outline=GOLD,width=w)
+    canvas.save(out,'PNG',optimize=True)
+
+plain(0.80, 512,'icon-512.png')
+plain(0.76, 192,'icon-192.png')
+plain(0.76, 180,'apple-touch-icon.png')
+maskable(512,'icon-maskable-512.png')
 for f in ['icon-512.png','icon-192.png','apple-touch-icon.png','icon-maskable-512.png']:
-    im=Image.open(f); print(f, im.size, f"{os.path.getsize(f)//1024}KB")
+    im=Image.open(f); print(f"{f:26s} {str(im.size):12s} {os.path.getsize(f)//1024}KB")
