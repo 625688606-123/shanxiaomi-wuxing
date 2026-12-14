@@ -1,42 +1,27 @@
 # -*- coding: utf-8 -*-
-"""由无水印原图生成 PWA 图标。
-   source : share-cover-clean.png —— share-cover.png 的水印修复版（右下角用左下角同尺寸纹理镜像填充 + 羽化）
-   小尺寸用更紧的裁切，让五颗宝石的颜色在 48px 下仍可分辨。"""
-from PIL import Image, ImageEnhance, ImageDraw
+"""闪小米 PWA 图标生成。
+   图形源：sxm-mark.png —— 从品牌 LOGO 原件（闪小米.ai 第1页）提取的左侧圆形图形标，透明底。
+   底色：品牌深红 #8B1A1A，与品牌金 #B8952A 搭配，小尺寸辨识度最佳。"""
+from PIL import Image, ImageDraw
 import os
 
-SRC='share-cover-clean.png'
-GOLD=(184,149,42); CREAM=(251,247,240)
-base=Image.open(SRC).convert('RGB')
-B=base.size[0]
+MARK='sxm-mark.png'
+GOLD=(184,149,42); CREAM=(251,247,240); DEEP=(139,26,26)
+mark=Image.open(MARK).convert('RGBA')
 
-def art(crop_ratio, size, small=False):
-    c=int(B*crop_ratio); o=(B-c)//2
-    im=base.crop((o,o,o+c,o+c)).resize((size,size), Image.LANCZOS)
-    if small:
-        im=ImageEnhance.Contrast(im).enhance(1.08)
-        im=ImageEnhance.Color(im).enhance(1.14)
-        im=ImageEnhance.Sharpness(im).enhance(1.30)
-    return im
+def icon(size, out, bg=DEEP, ratio=0.80, ring=False):
+    canvas=Image.new('RGBA',(size,size),bg+(255,))
+    s=int(size*ratio)
+    art=mark.resize((s,s), Image.LANCZOS)
+    canvas.paste(art,((size-s)//2,(size-s)//2), art)
+    if ring:
+        d=ImageDraw.Draw(canvas); w=max(2,int(size*0.010))
+        d.ellipse([int(size*0.035),int(size*0.035),size-int(size*0.035)-1,size-int(size*0.035)-1], outline=GOLD+(255,), width=w)
+    canvas.convert('RGB').save(out,'PNG',optimize=True)
 
-def plain(crop_ratio, size, out, small=None):
-    small = (size<=256) if small is None else small
-    im=art(crop_ratio,size,small)
-    im.quantize(colors=256, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG).save(out,'PNG',optimize=True)
-
-def maskable(size, out, crop=0.74, ratio=0.76):
-    canvas=Image.new('RGB',(size,size),CREAM)
-    inner=int(size*ratio)
-    a=art(crop, inner, True)
-    a=a.quantize(colors=256, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG)
-    canvas.paste(a,((size-inner)//2,(size-inner)//2))
-    d=ImageDraw.Draw(canvas); w=max(2,int(size*0.010))
-    d.ellipse([int(size*0.035),int(size*0.035),size-int(size*0.035)-1,size-int(size*0.035)-1],outline=GOLD,width=w)
-    canvas.save(out,'PNG',optimize=True)
-
-plain(0.80, 512,'icon-512.png')
-plain(0.76, 192,'icon-192.png')
-plain(0.76, 180,'apple-touch-icon.png')
-maskable(512,'icon-maskable-512.png')
+icon(512,'icon-512.png')
+icon(192,'icon-192.png')
+icon(180,'apple-touch-icon.png')
+icon(512,'icon-maskable-512.png', bg=DEEP, ratio=0.66, ring=True)
 for f in ['icon-512.png','icon-192.png','apple-touch-icon.png','icon-maskable-512.png']:
     im=Image.open(f); print(f"{f:26s} {str(im.size):12s} {os.path.getsize(f)//1024}KB")
