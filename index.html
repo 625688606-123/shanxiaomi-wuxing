@@ -107,9 +107,9 @@ body.mobile-only .sx-lead .sx-row{grid-template-columns:1fr}
   <div class="gate-box">
     <div class="gate-title">闪小米五行珠宝设计助手</div>
     <div class="gate-sub" id="gate-sub">正在验证访问资格…</div>
-    <input id="gate-pwd" type="password" inputmode="numeric" placeholder="请输入老师发你的5位数字" autocomplete="off" disabled />
+    <input id="gate-pwd" type="password" inputmode="text" placeholder="请输入老师发你的专属访问码" autocomplete="off" disabled />
     <button id="gate-btn" disabled>进入</button>
-    <div class="gate-err" id="gate-err">密码错误，请重试</div>
+    <div class="gate-err" id="gate-err">访问码错误，请重试</div>
     <div class="gate-err" id="gate-loaderr">访问名单加载失败，请检查网络后重试</div>
   </div>
 </div>
@@ -117,39 +117,104 @@ body.mobile-only .sx-lead .sx-row{grid-template-columns:1fr}
 (function(){
   var KEY = 'shanxiaomi1';
   var gate = document.getElementById('gate');
-  var sub = document.getElementById('gate-sub');
-  var inp = document.getElementById('gate-pwd');
-  var btn = document.getElementById('gate-btn');
-  var err = document.getElementById('gate-err');
+  var sub  = document.getElementById('gate-sub');
+  var inp  = document.getElementById('gate-pwd');
+  var btn  = document.getElementById('gate-btn');
+  var err  = document.getElementById('gate-err');
   var lerr = document.getElementById('gate-loaderr');
-  var list = null;
-  function has(p){ return !!list && Object.prototype.hasOwnProperty.call(list, p); }
-  function unlock(){ gate.style.display = 'none'; }
-  function hideErr(){ err.style.display = 'none'; lerr.style.display = 'none'; }
-  function fail(msg){ hideErr(); err.textContent = msg; err.style.display = 'block'; inp.value = ''; inp.focus(); }
-  function check(){
-    var v = (inp.value || '').trim();
-    if(!v){ return fail('请输入密码'); }
-    if(has(v) || (!list && v === KEY)){
-      try { localStorage.setItem('sx_pwd', v); } catch(e){}
-      unlock(); return;
-    }
-    fail(list ? '密码不存在，请向老师确认' : '密码错误，请重试');
+  var list = null;            /* {code: {name, id, active, expire}} */
+  var who  = null;            /* 本次识别到的身份 */
+
+  function pad(n){ return n<10 ? '0'+n : ''+n; }
+  function today(){
+    var d=new Date();
+    return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   }
+  function expired(u){ return !!(u && u.expire && String(u.expire) < today()); }
+  function stopped(u){ return !!(u && u.active === false); }
+  function usable(u){ return !!u && !stopped(u) && !expired(u); }
+  function norm(v){ return String(v||'').trim().toUpperCase(); }
+  function has(p){ return !!(list && Object.prototype.hasOwnProperty.call(list, norm(p))); }
+
+  function unlock(){
+    gate.style.display = 'none';
+    try{ localStorage.setItem('sx_code', who ? who.code : ''); }catch(e){}
+    try{ if(who && who.name) localStorage.setItem('sx_who', who.name); }catch(e){}
+    badge();
+  }
+  function hideErr(){ err.style.display='none'; lerr.style.display='none'; }
+  function fail(msg){ hideErr(); err.textContent=msg; err.style.display='block'; inp.value=''; inp.focus(); }
+
+  function check(){
+    var v = norm(inp.value);
+    if(!v){ return fail('请输入访问码'); }
+    if(list){
+      if(!has(v)){ return fail('访问码不存在，请向老师确认'); }
+      var u = list[norm(v)];
+      if(stopped(u)){ return fail('该访问码已停用，请联系老师'); }
+      if(expired(u)){ return fail('该访问码已于 ' + u.expire + ' 到期，请联系老师'); }
+      who = {code: norm(v), name: u.name || '', id: u.id || ''};
+    } else {
+      if(v !== norm(KEY)){ return fail('访问码错误，请重试'); }
+      who = {code: v, name: '', id: 'owner'};
+    }
+    unlock();
+  }
+
+  /* 底部低调身份条：一眼确认自己用的是谁的码 */
+  function badge(){
+    var old = document.getElementById('sx_who');
+    if(old) old.remove();
+    var name = '';
+    try{ name = localStorage.getItem('sx_who') || ''; }catch(e){}
+    if(!name) return;
+    var el = document.createElement('div');
+    el.id = 'sx_who';
+    el.setAttribute('style','max-width:1180px;margin:0 auto;padding:0 20px');
+    el.innerHTML = '<p style="font-size:12.5px;color:#68736c;margin:14px 0 0;letter-spacing:.02em">'
+      + '本次使用：<b style="color:#9b742e">' + name.replace(/[&<>]/g,'') + '</b> 的专属访问码</p>';
+    var host = document.querySelector('.workspace') || document.body;
+    host.insertBefore(el, host.firstChild);
+  }
+
   function enable(){
-    inp.disabled = false; btn.disabled = false;
-    btn.addEventListener('click', check);
-    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') check(); });
-    inp.focus();
+    inp.disabled=false; btn.disabled=false;
+    if(!btn.onclick){
+      btn.addEventListener('click', check);
+      inp.addEventListener('keydown', function(e){ if(e.key==='Enter') check(); });
+      inp.focus();
+    }
   }
   function checkSaved(){
-    var saved = null;
-    try { saved = localStorage.getItem('sx_pwd'); } catch(e){}
-    if(saved && (has(saved) || (!list && saved === KEY))){ unlock(); }
+    var saved=null;
+    try{ saved = localStorage.getItem('sx_code'); }catch(e){}
+    if(!saved) return;
+    if(list){
+      var u = list[norm(saved)];
+      if(usable(u)){ who={code:norm(saved), name:u.name||'', id:u.id||''}; unlock(); }
+      else { try{ localStorage.removeItem('sx_code'); }catch(e){} }   /* 被停用/过期 → 立刻拦住 */
+    } else if(norm(saved) === norm(KEY)){ who={code:KEY,name:'',id:'owner'}; unlock(); }
   }
-  function bind(){ hideErr(); enable(); sub.textContent = list ? '请输入老师发给你的专属密码（5位数字）' : '请输入访问密码'; checkSaved(); }
-  function loadFail(){ hideErr(); lerr.style.display = 'block'; enable(); checkSaved(); }
-  try { localStorage.removeItem('sx_gate_ok'); } catch(e){}
+  function bind(){
+    hideErr(); enable();
+    sub.textContent = list ? '请输入老师发给你的专属访问码' : '请输入访问码';
+    checkSaved();
+    prefill();
+  }
+  function loadFail(){ hideErr(); lerr.style.display='block'; enable(); sub.textContent='请输入访问码'; checkSaved(); prefill(); }
+
+  /* 专属链接 ?k=XXX：自动填入并直接验证 */
+  function prefill(){
+    var m = /[?&]k=([^&#]*)/.exec(location.search || '');
+    if(!m) return;
+    var v = norm(decodeURIComponent(m[1]));
+    if(!v) return;
+    inp.value = v;
+    if(list){ check(); }
+    else { setTimeout(function(){ if(list) check(); else if(norm(inp.value)===KEY) check(); }, 400); }
+  }
+
+  try{ localStorage.removeItem('sx_gate_ok'); }catch(e){}
   if(typeof fetch === 'function'){
     fetch('keys.json?t=' + Date.now(), {cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
@@ -157,9 +222,10 @@ body.mobile-only .sx-lead .sx-row{grid-template-columns:1fr}
         var u = (j && j.users) || [];
         list = {};
         for(var i=0;i<u.length;i++){
-          if(u[i] && u[i].pwd){
-            var p = String(u[i].pwd).trim();
-            if(p) list[p] = u[i].name || u[i].id || '';
+          var it = u[i];
+          if(it && it.pwd){
+            var p = norm(it.pwd);
+            if(p) list[p] = {name: it.name||'', id: it.id||'', active: it.active!==false, expire: it.expire||''};
           }
         }
         bind();

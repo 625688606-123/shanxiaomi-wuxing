@@ -1,7 +1,7 @@
 /* 闪小米五行珠宝设计助手 · Service Worker
    策略：网络优先（保证页面与名单始终最新），离线回退缓存。
    keys.json 刻意不缓存 —— 名单若被撤销必须立刻失效，离线时页面自动回退总密码。 */
-var CACHE = 'shanxiaomi-v3';
+var CACHE = 'shanxiaomi-v4';
 var CORE = [
   './', './index.html', './manifest.json',
   './app-icon-192.png', './app-icon-512.png', './app-icon-180.png', './app-icon-maskable-512.png'
@@ -37,7 +37,9 @@ self.addEventListener('fetch', function(e){
     fetch(req).then(function(res){
       if(res && res.status === 200 && res.type === 'basic'){
         var copy = res.clone();
-        caches.open(CACHE).then(function(c){ c.put(req, copy); });
+        /* 导航请求（?k=xxx 专属链接）统一缓存到 index.html，避免每人一条缓存膨胀 */
+        var key = (req.mode === 'navigate') ? new URL('./index.html', self.location.origin).href : req;
+        caches.open(CACHE).then(function(c){ c.put(key, copy); });
       }
       return res;
     }).catch(function(){

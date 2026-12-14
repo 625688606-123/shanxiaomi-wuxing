@@ -1,160 +1,222 @@
 {
-  "note": "访问名单。每行一人：id=编号, pwd=密码, name=姓名备注。改完保存提交，约1分钟生效。删除某人即停用其访问。",
+  "note": "访问名单。每行一人：pwd=访问码，name=姓名备注，active=false 即停用该码，expire=有效期(YYYY-MM-DD，留空=永久)。改完保存提交，约1分钟生效。停用或删除某人，其已解锁的设备下次打开也会被拦。",
   "users": [
     {
       "id": "owner",
       "pwd": "shanxiaomi1",
-      "name": "闪小米（工作室总密码）"
+      "name": "闪小米（工作室总密码）",
+      "active": true,
+      "expire": ""
     },
     {
       "id": "01",
-      "pwd": "35619",
-      "name": ""
+      "pwd": "SXM4806",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "02",
-      "pwd": "58210",
-      "name": ""
+      "pwd": "SXM5944",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "03",
-      "pwd": "24599",
-      "name": ""
+      "pwd": "SXM1573",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "04",
-      "pwd": "43422",
-      "name": ""
+      "pwd": "SXM1295",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "05",
-      "pwd": "39639",
-      "name": ""
+      "pwd": "SXM4411",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "06",
-      "pwd": "16681",
-      "name": ""
+      "pwd": "SXM7398",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "07",
-      "pwd": "57663",
-      "name": ""
+      "pwd": "SXM3444",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "08",
-      "pwd": "19229",
-      "name": ""
+      "pwd": "SXM2833",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "09",
-      "pwd": "90370",
-      "name": ""
+      "pwd": "SXM7116",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "10",
-      "pwd": "68151",
-      "name": ""
+      "pwd": "SXM8697",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "11",
-      "pwd": "33673",
-      "name": ""
+      "pwd": "SXM3733",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "12",
-      "pwd": "54629",
-      "name": ""
+      "pwd": "SXM3140",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "13",
-      "pwd": "82343",
-      "name": ""
+      "pwd": "SXM7271",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "14",
-      "pwd": "84741",
-      "name": ""
+      "pwd": "SXM4014",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "15",
-      "pwd": "95907",
-      "name": ""
+      "pwd": "SXM9819",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "16",
-      "pwd": "48003",
-      "name": ""
+      "pwd": "SXM1258",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "17",
-      "pwd": "60415",
-      "name": ""
+      "pwd": "SXM2180",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "18",
-      "pwd": "91405",
-      "name": ""
+      "pwd": "SXM6392",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "19",
-      "pwd": "19607",
-      "name": ""
+      "pwd": "SXM7524",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "20",
-      "pwd": "39209",
-      "name": ""
+      "pwd": "SXM6281",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "21",
-      "pwd": "12923",
-      "name": ""
+      "pwd": "SXM8042",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "22",
-      "pwd": "40247",
-      "name": ""
+      "pwd": "SXM2322",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "23",
-      "pwd": "91304",
-      "name": ""
+      "pwd": "SXM9559",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "24",
-      "pwd": "63155",
-      "name": ""
+      "pwd": "SXM6501",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "25",
-      "pwd": "15283",
-      "name": ""
+      "pwd": "SXM2339",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "26",
-      "pwd": "12647",
-      "name": ""
+      "pwd": "SXM4249",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "27",
-      "pwd": "52097",
-      "name": ""
+      "pwd": "SXM8105",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "28",
-      "pwd": "63252",
-      "name": ""
+      "pwd": "SXM3211",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "29",
-      "pwd": "70795",
-      "name": ""
+      "pwd": "SXM4927",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     },
     {
       "id": "30",
-      "pwd": "72350",
-      "name": ""
+      "pwd": "SXM1642",
+      "name": "",
+      "active": true,
+      "expire": "2027-12-31"
     }
   ]
 }
