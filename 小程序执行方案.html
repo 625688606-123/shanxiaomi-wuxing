@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>闪小米小程序 · 执行方案（展示 / 预约 / 留资）</title>
+<style>
+:root{--ink:#133e34;--muted:#68736c;--gold:#9b742e;--gold2:#B8952A;--line:#deded2;--paper:#f5f4ec;--green:#174e40;--red:#8B1A1A;--cream:#FBF7F0}
+*{box-sizing:border-box}
+body{margin:0;padding:34px 20px 70px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--cream);line-height:1.75;font-size:15px}
+.wrap{max-width:880px;margin:0 auto}
+header{border-bottom:2px solid var(--gold2);padding-bottom:18px;margin-bottom:30px}
+h1{font-size:25px;margin:0 0 6px;letter-spacing:.02em}
+.sub{color:var(--muted);font-size:14px;margin:0}
+h2{font-size:19px;margin:38px 0 14px;padding-left:13px;border-left:4px solid var(--gold2)}
+h3{font-size:16px;margin:22px 0 8px;color:var(--green)}
+p{margin:9px 0}
+.card{background:#fffef9;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:14px 0}
+.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:#fffef9;border-radius:10px;overflow:hidden}
+.tbl th{background:var(--green);color:#fff;font-weight:500;text-align:left;padding:11px 13px;font-size:13px}
+.tbl td{padding:11px 13px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:nth-child(even) td{background:#fafaf5}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:11px;border:1px solid;margin-right:6px;white-space:nowrap}
+.t-ok{color:#3B6D11;border-color:#97C459;background:#EAF3DE}
+.t-no{color:#A32D2D;border-color:#F09595;background:#FCEBEB}
+.t-mid{color:#854F0B;border-color:#EF9F27;background:#FAEEDA}
+.t-info{color:#185FA5;border-color:#85B7EB;background:#E6F1FB}
+ul,ol{margin:9px 0;padding-left:22px}
+li{margin:6px 0}
+.note{background:#FAEEDA;border-left:3px solid #BA7517;padding:13px 17px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+.note b{color:#854F0B}
+.ok-box{background:#EAF3DE;border-left:3px solid #3B6D11;padding:13px 17px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+.red-box{background:#FCEBEB;border-left:3px solid #A32D2D;padding:13px 17px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+.step{display:flex;gap:15px;margin:15px 0;align-items:flex-start}
+.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:3px}
+.steptxt{flex:1}
+.steptxt b{display:block;font-size:15px}
+.steptxt span{color:var(--muted);font-size:13.5px}
+code{background:#efece0;padding:2px 7px;border-radius:5px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.tl div{background:#fffef9;border:1px solid var(--line);border-radius:10px;padding:14px}
+.tl b{display:block;color:var(--gold);font-size:13px;margin-bottom:5px}
+.tl span{font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:700px){.tl{grid-template-columns:1fr 1fr}}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>闪小米小程序 · 执行方案</h1>
+<p class="sub">定位：品牌展示 + 沙龙／课程预约 + 留资咨询　｜　不做交易、不接微信支付　｜　2026-12-14</p>
+</header>
+
+<div class="ok-box">
+<b>结论：可行，而且比想象中简单。</b>不做交易就绕开了微信支付、商品上架、珠宝首饰定向准入这三道最麻烦的门槛；有营业执照就能做单位备案，类目选择空间大。<br>
+<b>唯一的硬门槛是「小程序备案」</b>——管局审核 1–20 个工作日，是整个项目的关键路径，今天就该启动。<b>备案期间不影响开发</b>，可以边备案边做。
+</div>
+
+<h2>一、今天就要做的三件事（关键路径）</h2>
+
+<div class="step"><div class="num">1</div><div class="steptxt"><b>注册小程序账号 + 完成微信认证</b><span>mp.weixin.qq.com → 注册小程序 → 主体选「企业」或「个体工商户」（用你的营业执照）→ 提交认证。<b>认证年费 300 元</b>，也是后续获取用户手机号接口的前提。</span></div></div>
+<div class="step"><div class="num">2</div><div class="steptxt"><b>提交小程序备案</b><span>后台「设置 → 基本设置 → 小程序备案」→ 填写信息 → 平台初审 → 工信部短信核验（需接听短信）→ 通管局审核。<b>全程免费</b>，1–20 个工作日。</span></div></div>
+<div class="step"><div class="num">3</div><div class="steptxt"><b>把材料备齐</b><span>见下方清单。备案最容易被驳回的就是材料不齐或负责人核验照片不合格。</span></div></div>
+
+<div class="note">
+<b>备案材料清单（按你营业执照的情况）</b>
+<ul>
+<li><b>主办单位证件</b>：营业执照原件照片（在有效期内、状态正常）</li>
+<li><b>主体负责人证件</b>：法人身份证</li>
+<li><b>小程序负责人证件</b>：负责人身份证</li>
+<li><b>负责人核验现场照片</b>：平台核验环节要<b>现场拍摄本人正脸照</b>，这一步最容易卡住——先定好谁当负责人</li>
+<li><b>互联网信息服务承诺书</b>：平台页面在线确认</li>
+<li><b>补充材料</b>：若负责人不是法人，需<b>授权书</b>（模板平台提供）</li>
+</ul>
+<b>负责人定谁：已确定 —— 授权给工作室工作人员。</b>
+<ul>
+<li><b>需法人签署一份《授权书》</b>（模板由平台提供下载）。深圳为计划单列市，负责人<b>可以不是法定代表人</b>；广东其他市通常要求必须是法人——<b>以你提交时页面提示为准</b>。</li>
+<li><b>个体工商户没有公章怎么办</b>（官方材料说明中的明确写法）：授权书由负责人<b>手写签名 + 日期 + 手印 + 身份证号码</b>即可。</li>
+<li><b>负责人本人必须配合的三件事</b>：① 平台真实性核验（<b>人脸识别或现场拍摄本人正脸照</b>，最容易卡住的一步）② 工信部短信核验（短信发到负责人手机，要能接听）③ 通管局审核期间可能有回访电话。</li>
+<li>负责人每年还要做一次「小程序负责人真实性核验」，别换人太频繁。</li>
+</ul>
+</div>
+
+<h2>二、服务类目怎么选（选错要重新提审）</h2>
+
+<p>类目一经提交不可随意更改，改类目要重新走审核。<b>结合「展示 + 预约 + 留资」，推荐：</b></p>
+
+<table class="tbl">
+<tr><th>类目</th><th>适配度</th><th>说明</th></tr>
+<tr><td><b>生活服务 → 工具 → 预约/报名</b></td><td><span class="tag t-ok">推荐主类目</span></td><td>官方释义："适用于提供预约/报名功能等服务"。单位备案可选，需符合单位经营范围。你的沙龙预约、课程报名正好落在这里。</td></tr>
+<tr><td><b>生活服务 → 工具 → 广告/设计</b></td><td><span class="tag t-mid">可作辅类目</span></td><td>官方释义："适用于提供商业广告、产品设计等相关等服务"。<b>个人主体不可从事</b>，你是单位主体可用。材质图鉴、成品展示属于此列。</td></tr>
+<tr><td><b>生活服务 → 丽人</b></td><td><span class="tag t-info">看情况</span></td><td>若提供到店体验类服务（美甲、美容、美睫、纤体等）才需要。你的定制属" DIY 体验"，有可能被归到此处，先按上面两个报，被要求再补。</td></tr>
+<tr><td><b>教育培训 → 培训机构</b></td><td><span class="tag t-no">避开</span></td><td>需《民办学校办学许可证》，个人或工作室主体通常拿不到，会直接卡审核。</td></tr>
+<tr><td><b>商家自营 → 珠宝首饰</b></td><td><span class="tag t-no">本项目避开</span></td><td>微信小店该类目<b>定向准入</b>，要求企业主体 + 部分品类需质检服务，且会连带限制你上其他类目。既然不做交易，完全没必要碰。</td></tr>
+</table>
+
+<h2>三、内容红线：能说什么，不能说什么</h2>
+
+<p>这是<b>决定能不能过审的核心</b>。微信官方《小程序平台常见拒绝情形》3.2.4 原文：</p>
+<div class="red-box">
+"小程序页面内容中，不能存在测试类内容；<b>示例：算命，抽签，星座运势等</b>。"<br>
+审核员口径：*"涉及算卜算运势、算命…属于平台未允许内容"*。<b>个人与企业主体一律不通过。</b>
+</div>
+
+<table class="tbl">
+<tr><th>可以写</th><th>不能写／不能出现</th></tr>
+<tr><td>
+· 材质图鉴（紫水晶、绿东陵、黑曜石…）<br>
+· 五行与色彩的<b>美学对应</b>（青绿、竹青、暖金…）<br>
+· 设计意象与搭配灵感（"一段安静的紫色"）<br>
+· 定制流程说明、沙龙与课程介绍<br>
+· 预约、留资、联系方式<br>
+· 工作室与主理人介绍
+</td><td>
+· 八字、排盘、四柱、干支、命盘<br>
+· 喜用神、忌用神、日主、身强／身弱<br>
+· 算命、测运、开运、转运、化解<br>
+· 出生日期输入框（在小程序里）<br>
+· 星座运势、抽签类玩法
+</td></tr>
+</table>
+
+<div class="ok-box">
+<b>这样切分最安全：</b>「测算 + 喜用神解读」留在 H5／PWA（已上线，合规风险低、体验完整）；小程序只做<b>展示 + 预约 + 留资</b>，两者用同一个品牌视觉连成一体。用户不会觉得是"缩水版"，因为看到的是「工作室门面 + 内容」，而不是「测算器」。
+</div>
+
+<h2>四、页面结构（4 页，够用且好过审）</h2>
+
+<table class="tbl">
+<tr><th>页面</th><th>内容</th><th>目的</th></tr>
+<tr><td><b>首页</b></td><td>品牌主张 + 3–4 张主打作品图 + 两个按钮（预约沙龙 / 定制咨询）</td><td>3 秒内让人知道你是谁、能做什么</td></tr>
+<tr><td><b>材质图鉴</b></td><td>按色系／五行分组的材质卡片，每张：品名 + 材质 + 色彩 + 一句设计意象</td><td>展示厚度 + 逛的乐趣，容易被分享</td></tr>
+<tr><td><b>预约与留资</b></td><td>留资表单（称呼 + 联系方式 + 想了解的方向）+ 沙龙／课程场次</td><td>唯一的目的：把联系方式拿到手</td></tr>
+<tr><td><b>关于与联系</b></td><td>工作室故事、主理人、地址、工作室微信二维码</td><td>建立信任</td></tr>
+</table>
+
+<h3>留资的合规红线（容易踩）</h3>
+<ul>
+<li><span class="tag t-no">禁止</span>进入小程序<b>立刻</b>弹手机号授权——官方明确列为违规</li>
+<li><span class="tag t-ok">正确</span>用户<b>主动点击</b>「预约／咨询」按钮时才触发手机号授权</li>
+<li><span class="tag t-ok">必须</span>后台「设置 → 服务内容声明 → 用户隐私保护指引」勾选「手机号」并提交审核（通过后 5–10 分钟生效）</li>
+<li><span class="tag t-ok">前置</span>获取手机号接口要求：<b>非个人主体 + 已完成微信认证</b></li>
+</ul>
+
+<h2>五、⚠️ H5 与小程序怎么衔接（这是个坑，先知道）</h2>
+
+<div class="note">
+<b>web-view 内嵌 H5 需要「已 ICP 备案的域名」</b>，并在后台配置业务域名。<b>github.io 无法在中国大陆备案</b>，所以你现在的 H5 链接<b>不能</b>直接嵌进小程序。
+</div>
+
+<table class="tbl">
+<tr><th>方案</th><th>做法</th><th>成本</th><th>取舍</th></tr>
+<tr><td><b>A · 复制链接</b></td><td>小程序里放按钮，复制 H5 链接到浏览器打开</td><td><span class="tag t-ok">零</span></td><td>能用，但要让用户跳出，体验断一层</td></tr>
+<tr><td><b>B · 换可备案域名</b></td><td>买国内域名 + 服务器，备案后把 H5 部署一份</td><td><span class="tag t-mid">1–3 周 + 域名/服务器费</span></td><td>一劳永逸：web-view 内嵌、小程序内直接测算都行。<b>如果你打算长期做，这是正解</b></td></tr>
+<tr><td><b>C · 小程序内做简化测算</b></td><td>把八字输入改成问卷式偏好测试</td><td><span class="tag t-no">风险高</span></td><td><b>不建议</b>：逻辑相同、只是换输入框，审核员大概率仍认定算命</td></tr>
+</table>
+
+<h2>六、时间线</h2>
+
+<div class="tl">
+<div><b>第 1 周</b><span>你：注册 + 认证 + 提交备案<br>我：在 H5 上加「预约与留资」，先把客户收起来</span></div>
+<div><b>第 2–3 周</b><span>你：备案等待（管局审核）<br>我：同步开发小程序 4 个页面</span></div>
+<div><b>第 4 周</b><span>备案号下来 → 配置类目 → 提审<br>（审核 1–3 天）</span></div>
+<div><b>第 5 周</b><span>上线 → 把 H5 的二维码换成小程序码<br>（学员全部走小程序入口）</span></div>
+</div>
+
+<h2>七、现在不用等小程序的收益</h2>
+
+<div class="ok-box">
+备案要等 1–3 周，但<b>你手上已经有一个能用的 PWA</b>（加到主屏幕即 App 体验）。<b>预约／留资现在就能加在 H5 上</b>，学员测完五行、想深入了解时直接留下联系方式——这段时间照样能收客户，不用空等。
+</div>
+
+<h2>八、留资渠道：已定 —— 个人微信 + 企微双通道</h2>
+
+<div class="note">
+<b>先说一个技术事实：个人微信（wxid_xxx）没有任何官方接口能接收程序推送的消息。</b>任何号称「个人微信机器人」的方案都是逆向私有协议，<b>有封号风险</b>——小红书已经降权过一次，账号不能再赌。
+</div>
+
+<p>所以落地方式是<b>两条官方通道并行</b>，页面已实现并验证：</p>
+
+<table class="tbl">
+<tr><th>模式</th><th>机制</th><th>状态</th></tr>
+<tr><td><b>个人微信</b></td><td>提交后留言<b>自动进入剪贴板</b>，页面同时显示你的微信号并提供「复制留言 / 复制微信号」双按钮，学员粘贴发给你</td><td><span class="tag t-ok">已上线</span>零配置、零风险</td></tr>
+<tr><td><b>企业微信群机器人</b></td><td>建一个只有你和同事的企微群 → 添加「群机器人」→ 拿到 Webhook 填进页面配置区 → 学员提交<b>直接推送到你手机</b>（企微 App，带声音提醒）</td><td><span class="tag t-mid">待填 URL</span>腾讯官方通道，安全稳定</td></tr>
+</table>
+
+<div class="ok-box">
+<b>建议：企微那条也接上。</b>你依然在微信生态里收消息（企微 App），但<b>不用手动等学员来问</b>，且能顺带把学员沉淀成客户资产。建群加机器人 5 分钟。<br>
+<b>注意：</b>Webhook URL 里的 key 等同于密码，不要外泄或贴在公开处。
+</div>
+
+<h2>九、页面配置区（在代码里改两行即可）</h2>
+
+<pre style="background:#fff;border:1px solid #deded2;border-radius:8px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.7">
+/* ================= 闪小米配置区 · 改这两行就够了 ================= */
+var WXID = "";        /* 你的微信号或手机号：学员提交后显示并可一键复制。留空则不显示 */
+var WEBHOOK = "";     /* 企业微信群机器人 Webhook：填了就自动推送到你手机；留空走复制模式 */
+/* ================================================================ */</pre>
+
+<footer>闪小米 · 五行珠宝设计助手　｜　本方案依据微信官方《小程序平台常见拒绝情形》《小程序备案操作指引》《小程序服务内容选择指引》2026 年 12 月公开规则整理</footer>
+
+</div>
+</body>
+</html>
