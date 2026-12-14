@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>闪小米 · 访问码管理</title>
+<meta name="theme-color" content="#8B1A1A">
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:0;background:#FBF7F0;color:#133E34;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 20px 70px}
+.mark{width:56px;height:56px;margin:0 auto 10px;display:block}
+h1{font-size:21px;text-align:center;margin:0 0 4px;letter-spacing:.02em}
+.sub{text-align:center;font-size:13px;color:#68736C;margin:0 0 22px;line-height:1.7}
+.card{background:#FFFDF7;border:1px solid #E5E0D2;border-radius:14px;padding:22px;margin-bottom:16px;
+  box-shadow:0 2px 14px rgba(19,62,52,.05)}
+label{display:block;font-size:13px;color:#68736C;margin-bottom:8px}
+input,select{width:100%;padding:11px 12px;font-size:15px;font-family:inherit;color:#133E34;
+  background:#fff;border:1px solid #DCD6C4;border-radius:9px;box-sizing:border-box}
+input:focus,select:focus{outline:none;border-color:#B8952A}
+.btn{width:100%;padding:13px;border-radius:11px;background:#8B1A1A;color:#FBF7F0;border:0;
+  font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:12px}
+.btn:active{background:#B8952A}
+.btn.ghost{background:#fff;color:#133E34;border:1px solid #DCD6C4;font-weight:500}
+.btn.sm{padding:7px 13px;font-size:13px;border-radius:8px;margin:0;width:auto;font-weight:500}
+.btn.mini{padding:4px 10px;font-size:12px;border-radius:7px;margin:0;width:auto;font-weight:500;
+  background:#fff;color:#9b742e;border:1px solid #D9C08A}
+.btn.mini.danger{color:#A32D2D;border-color:#E2B4B4}
+.err{background:#FCF3E8;border-left:3px solid #C9962C;border-radius:0 10px 10px 0;padding:12px 14px;
+  font-size:13.5px;color:#7A5A18;margin-top:12px;display:none;line-height:1.7}
+.err.on{display:block}
+.err.bad{background:#FCEBEB;border-color:#C0504F;color:#8C2F2F}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#FFFDF7;border:1px solid #E5E0D2;border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:24px;color:#9b742e;line-height:1.2}
+.stat span{font-size:12px;color:#68736C}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input{flex:1;min-width:150px}
+.bar .grow{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:12px;color:#68736C;font-weight:500;padding:9px 8px;
+  border-bottom:1px solid #E5E0D2;white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid #F0EDE3;vertical-align:middle}
+tr:hover td{background:#FBFAF4}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#8B1A1A;font-weight:600}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;white-space:nowrap}
+.pill.ok{background:#EAF3DE;color:#3B6D11}
+.pill.off{background:#EFEFEF;color:#8A8A8A}
+.pill.exp{background:#FCEBEB;color:#A32D2D}
+.pill.bound{background:#FBF1DA;color:#8A6D1F}
+.name{width:100%;padding:5px 7px;font-size:13px;border:1px solid transparent;background:transparent;
+  border-radius:6px}
+.name:hover{border-color:#E0DAC8;background:#fff}
+.name:focus{border-color:#B8952A;background:#fff;outline:none}
+.exp{width:120px;padding:5px 7px;font-size:12.5px;border:1px solid #E0DAC8;border-radius:6px;background:#fff}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.muted{color:#A9B2AC;font-size:12px}
+.tip{font-size:12px;color:#95A39C;margin-top:10px;line-height:1.7}
+.row-flash{background:#FBF1DA !important;transition:background .8s}
+.hide{display:none !important}
+@media(max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{min-width:820px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="mark" src="sxm-mark.png?sharecode=LB4WTSTLMX" alt="闪小米">
+  <h1>闪小米五行解读 · 访问码管理</h1>
+  <p class="sub">一人一码名单：发放、改名、停用、解绑、续期，都在这里完成</p>
+
+  <!-- 登录 -->
+  <div id="login" class="card">
+    <label>管理员密码</label>
+    <input id="pwd" type="password" placeholder="请输入工作室总密码" autocomplete="current-password">
+    <button class="btn" id="loginBtn">进入管理</button>
+    <div class="err" id="loginErr"></div>
+    <p class="tip">登录状态有效 4 小时。离开电脑前请点右上角「退出」。</p>
+  </div>
+
+  <!-- 主面板 -->
+  <div id="panel" class="hide">
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>访问码总数</span></div>
+      <div class="stat"><b id="sActive">0</b><span>启用中</span></div>
+      <div class="stat"><b id="sBound">0</b><span>已绑定设备</span></div>
+      <div class="stat"><b id="sNamed">0</b><span>已填姓名</span></div>
+    </div>
+
+    <div class="card">
+      <div class="bar">
+        <input id="search" placeholder="搜索访问码或姓名">
+        <button class="btn sm" id="addBtn">＋ 新增访问码</button>
+        <button class="btn sm" id="csvBtn">导出 CSV</button>
+        <button class="btn sm ghost" id="logoutBtn">退出</button>
+      </div>
+      <div class="tblwrap">
+        <table>
+          <thead><tr>
+            <th>访问码</th><th>姓名</th><th>状态</th><th>有效期</th>
+            <th>绑定设备</th><th>绑定时间</th><th>使用</th><th>操作</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="err" id="opErr"></div>
+      <p class="tip">
+        「解绑」用于学员换手机：解绑后该访问码可以绑定到新设备。<br>
+        「停用」用于收回某个人的访问资格；「续期」把有效期延长到 3 年后。
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script>
+(function(){
+  var CFG={
+    endpoint:"https://shanxiaomi-wuxing.app.workbuddy.host",
+    publishableKey:"wbpk_JYZQ6caDMRH2HIWPtOiOCk_ZSUZ7GStmznL09ccz2YMyr8SyZxzh2Cz",
+    oauthRelayBaseUrl:"https://www.workbuddy.cn/v2/as/genie-baas/oauth"
+  };
+  var SHARE="LB4WTSTLMX";
+  var BASE="https://shanxiaomi-wuxing.app.workbuddy.host/?sharecode="+SHARE+"&k=";
+  var cloud=null, token=null, ROWS=[];
+  var $=function(id){return document.getElementById(id);};
+
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
+  function showErr(id,msg,bad){
+    var e=$(id); e.className="err on"+(bad?" bad":""); e.innerHTML=msg;
+  }
+  function hideErr(id){ $(id).className="err"; }
+
+  function rpc(fn,args){
+    return cloud.database.rpc(fn,args).then(function(res){
+      if(res&&res.error) throw new Error(res.error.message||'请求失败');
+      return res.data||[];
+    });
+  }
+
+  /* ---------- 登录 ---------- */
+  function doLogin(){
+    hideErr('loginErr');
+    var p=$('pwd').value;
+    if(!p){ showErr('loginErr','请输入密码',true); return; }
+    $('loginBtn').disabled=true;
+    rpc('admin_login',{p_password:p}).then(function(d){
+      $('loginBtn').disabled=false;
+      var row=d[0]||{};
+      if(!row.ok){ showErr('loginErr','密码错误，请重试',true); $('pwd').value=''; $('pwd').focus(); return; }
+      token=row.token;
+      try{ localStorage.setItem('sx_admin_token',token); }catch(e){}
+      $('pwd').value='';
+      enter();
+    }).catch(function(e){
+      $('loginBtn').disabled=false;
+      showErr('loginErr','无法连接服务：'+esc(e.message||e),true);
+    });
+  }
+
+  function enter(){
+    $('login').classList.add('hide');
+    $('panel').classList.remove('hide');
+    load();
+  }
+
+  function logout(){
+    token=null;
+    try{ localStorage.removeItem('sx_admin_token'); }catch(e){}
+    $('panel').classList.add('hide');
+    $('login').classList.remove('hide');
+  }
+
+  /* ---------- 列表 ---------- */
+  function load(){
+    rpc('admin_codes',{p_token:token}).then(function(d){
+      if(!d.length || d[0].code===null){ logout(); showErr('loginErr','登录已过期，请重新登录',true); return; }
+      ROWS=d;
+      render();
+    }).catch(function(e){
+      showErr('opErr','读取失败：'+esc(e.message||e),true);
+    });
+  }
+
+  function fmtTime(t){
+    if(!t) return '—';
+    var d=new Date(t);
+    if(isNaN(d.getTime())) return String(t).slice(0,16).replace('T',' ');
+    function p(n){return n<10?'0'+n:''+n;}
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+  function isExpired(r){
+    if(!r.expire) return false;
+    var t=new Date(); t.setHours(0,0,0,0);
+    return new Date(r.expire+'T00:00:00') < t;
+  }
+
+  function render(){
+    var q=($('search').value||'').trim().toUpperCase();
+    var html='', shown=0, act=0, bnd=0, named=0;
+    for(var i=0;i<ROWS.length;i++){
+      var r=ROWS[i];
+      if(r.active) act++;
+      if(r.device_id) bnd++;
+      if(r.label) named++;
+      if(q && String(r.code).toUpperCase().indexOf(q)<0 && String(r.label||'').toUpperCase().indexOf(q)<0) continue;
+      shown++;
+      var st = !r.active ? '<span class="pill off">已停用</span>'
+              : isExpired(r) ? '<span class="pill exp">已过期</span>'
+              : '<span class="pill ok">正常</span>';
+      var dev = r.device_id ? '<span class="pill bound">'+esc(r.device_label||'已绑定')+'</span>' : '<span class="muted">未绑定</span>';
+      var isOwner = (r.code === 'shanxiaomi1');
+      if(isOwner){
+        st = '<span class="pill bound">工作室总密码</span>';
+        dev = '<span class="muted">不限设备</span>';
+      }
+      var acts = isOwner
+        ? '<button class="btn mini" data-act="copy">复制链接</button>'
+        : '<button class="btn mini" data-act="save">保存</button>'
+        + '<button class="btn mini" data-act="toggle">'+(r.active?'停用':'启用')+'</button>'
+        + '<button class="btn mini" data-act="extend">续期3年</button>'
+        + '<button class="btn mini" data-act="unbind">解绑</button>'
+        + '<button class="btn mini" data-act="copy">复制链接</button>'
+        + '<button class="btn mini danger" data-act="del">删除</button>';
+      html += '<tr data-code="'+esc(r.code)+'">'
+        + '<td><span class="code">'+esc(r.code)+'</span></td>'
+        + '<td>'+(isOwner?'<span class="muted">工作室总密码</span>':'<input class="name" value="'+esc(r.label||'')+'" placeholder="未填写">')+'</td>'
+        + '<td>'+st+'</td>'
+        + '<td>'+(isOwner?'<span class="muted">永久</span>':'<input class="exp" value="'+esc(r.expire||'')+'" placeholder="YYYY-MM-DD">')+'</td>'
+        + '<td>'+dev+'<div class="muted">'+(isOwner?'':fmtTime(r.bound_at))+'</div></td>'
+        + '<td>'+(r.use_count||0)+'</td>'
+        + '<td><div class="acts">'+acts+'</div></td></tr>';
+    }
+    if(!shown) html='<tr><td colspan="8" class="muted" style="padding:26px;text-align:center">没有匹配的访问码</td></tr>';
+    $('rows').innerHTML=html;
+    $('sTotal').textContent=ROWS.length;
+    $('sActive').textContent=act;
+    $('sBound').textContent=bnd;
+    $('sNamed').textContent=named;
+  }
+
+  function rowOf(tr){ var code=tr.getAttribute('data-code');
+    for(var i=0;i<ROWS.length;i++) if(ROWS[i].code===code) return ROWS[i]; return null; }
+
+  function update(code,payload,msg){
+    hideErr('opErr');
+    var args={p_token:token,p_code:code,p_name:null,p_active:null,p_expire:null,p_unbind:false};
+    for(var k in payload) args[k]=payload[k];
+    return rpc('admin_update',args).then(function(d){
+      var row=d[0]||{};
+      if(!row.ok){ showErr('opErr',esc(row.message||'操作失败'),true); return false; }
+      load();
+      flash(code);
+      return true;
+    }).catch(function(e){ showErr('opErr','操作失败：'+esc(e.message||e),true); return false; });
+  }
+  function flash(code){
+    var tr=$('rows').querySelector('tr[data-code="'+code+'"]');
+    if(tr){ tr.classList.add('row-flash'); setTimeout(function(){tr.classList.remove('row-flash');},900); }
+  }
+
+  $('rows').addEventListener('click',function(ev){
+    var btn=ev.target.closest('button[data-act]');
+    if(!btn) return;
+    var tr=btn.closest('tr'), r=rowOf(tr);
+    if(!r) return;
+    var act=btn.getAttribute('data-act');
+    if(act==='save'){
+      update(r.code,{p_name:tr.querySelector('.name').value,
+                     p_active:r.active,
+                     p_expire:tr.querySelector('.exp').value},'已保存');
+    } else if(act==='toggle'){
+      update(r.code,{p_name:r.label||'', p_active:!r.active, p_expire:r.expire||''},'已更新');
+    } else if(act==='extend'){
+      var d=new Date(); d.setFullYear(d.getFullYear()+3);
+      function p(n){return n<10?'0'+n:''+n;}
+      var nd=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+      update(r.code,{p_name:r.label||'', p_active:r.active, p_expire:nd},'已续期至 '+nd);
+    } else if(act==='unbind'){
+      if(!confirm('确定解除「'+r.code+'」的设备绑定？\n学员换手机后需要用这个操作。')) return;
+      update(r.code,{p_unbind:true},'已解绑');
+    } else if(act==='copy'){
+      var url=BASE+r.code;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制链接';},1400);});
+      } else {
+        var ta=document.createElement('textarea'); ta.value=url;
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); btn.textContent='已复制'; }catch(e){}
+        document.body.removeChild(ta);
+        setTimeout(function(){btn.textContent='复制链接';},1400);
+      }
+    } else if(act==='del'){
+      if(!confirm('确定删除访问码「'+r.code+'」？\n删除后该码立即失效，且无法恢复。')) return;
+      rpc('admin_delete',{p_token:token,p_code:r.code}).then(function(d){
+        var row=d[0]||{};
+        if(!row.ok){ showErr('opErr',esc(row.message||'删除失败'),true); return; }
+        load();
+      }).catch(function(e){ showErr('opErr','删除失败：'+esc(e.message||e),true); });
+    }
+  });
+
+  $('search').addEventListener('input',render);
+  $('loginBtn').addEventListener('click',doLogin);
+  $('pwd').addEventListener('keydown',function(e){ if(e.key==='Enter') doLogin(); });
+  $('logoutBtn').addEventListener('click',logout);
+
+  $('addBtn').addEventListener('click',function(){
+    var name=prompt('给这位学员起个名字（可留空）：');
+    if(name===null) return;
+    rpc('admin_add',{p_token:token,p_name:name}).then(function(d){
+      var row=d[0]||{};
+      if(!row.ok){ showErr('opErr',esc(row.message||'创建失败'),true); return; }
+      load();
+      var url=BASE+row.code;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).catch(function(){});
+      }
+      showErr('opErr','新访问码 <b>'+esc(row.code)+'</b> 已创建，专属链接已复制到剪贴板。<br><span class="muted">'+esc(url)+'</span>',false);
+    }).catch(function(e){ showErr('opErr','创建失败：'+esc(e.message||e),true); });
+  });
+
+  $('csvBtn').addEventListener('click',function(){
+    var head=['访问码','姓名','状态','有效期','绑定设备','绑定时间','使用次数'];
+    var lines=[head.join(',')];
+    for(var i=0;i<ROWS.length;i++){
+      var r=ROWS[i];
+      var st = !r.active?'已停用':(isExpired(r)?'已过期':'正常');
+      lines.push([r.code, r.label||'', st, r.expire||'', r.device_label||(r.device_id?'已绑定':''), fmtTime(r.bound_at), r.use_count||0]
+        .map(function(x){ return '"'+String(x).replace(/"/g,'""')+'"'; }).join(','));
+    }
+    var blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='闪小米访问码名单.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); document.body.removeChild(a); },500);
+  });
+
+  /* ---------- 启动 ---------- */
+  function boot(){
+    if(typeof WorkBuddyCloud==='undefined'){
+      showErr('loginErr','云服务组件加载失败，请检查网络后刷新页面',true);
+      return;
+    }
+    try{
+      cloud=WorkBuddyCloud.createWorkBuddyCloud({
+        endpoint:CFG.endpoint, publishableKey:CFG.publishableKey, oauthRelayBaseUrl:CFG.oauthRelayBaseUrl
+      });
+    }catch(e){
+      showErr('loginErr','初始化失败：'+esc(e.message||e),true);
+      return;
+    }
+    try{ token=localStorage.getItem('sx_admin_token'); }catch(e){}
+    if(token){ enter(); } else { $('pwd').focus(); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
