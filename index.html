@@ -143,7 +143,10 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
     "https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js",
     "https://unpkg.com/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"
   ];
+  /* 内嵌名单快照：云端与文件都失败时的最后兜底（改动名单后需重新发布此页） */
+  var EMBEDDED_CODES={"shanxiaomi1":{"n":"闪小米（工作室总密码）","a":true,"e":""},"SXM4806":{"n":"","a":true,"e":"2029-12-14"},"SXM5944":{"n":"","a":true,"e":"2029-12-14"},"SXM1573":{"n":"","a":true,"e":"2029-12-14"},"SXM1295":{"n":"","a":true,"e":"2029-12-14"},"SXM4411":{"n":"","a":true,"e":"2029-12-14"},"SXM7398":{"n":"","a":true,"e":"2029-12-14"},"SXM3444":{"n":"","a":true,"e":"2029-12-14"},"SXM2833":{"n":"","a":true,"e":"2029-12-14"},"SXM7116":{"n":"","a":true,"e":"2029-12-14"},"SXM8697":{"n":"","a":true,"e":"2029-12-14"},"SXM3733":{"n":"","a":true,"e":"2029-12-14"},"SXM3140":{"n":"","a":true,"e":"2029-12-14"},"SXM7271":{"n":"","a":true,"e":"2029-12-14"},"SXM4014":{"n":"","a":true,"e":"2029-12-14"},"SXM9819":{"n":"","a":true,"e":"2029-12-14"},"SXM1258":{"n":"","a":true,"e":"2029-12-14"},"SXM2180":{"n":"","a":true,"e":"2029-12-14"},"SXM6392":{"n":"","a":true,"e":"2029-12-14"},"SXM7524":{"n":"","a":true,"e":"2029-12-14"},"SXM6281":{"n":"","a":true,"e":"2029-12-14"},"SXM8042":{"n":"","a":true,"e":"2029-12-14"},"SXM2322":{"n":"","a":true,"e":"2029-12-14"},"SXM9559":{"n":"","a":true,"e":"2029-12-14"},"SXM6501":{"n":"","a":true,"e":"2029-12-14"},"SXM2339":{"n":"","a":true,"e":"2029-12-14"},"SXM4249":{"n":"","a":true,"e":"2029-12-14"},"SXM8105":{"n":"","a":true,"e":"2029-12-14"},"SXM3211":{"n":"","a":true,"e":"2029-12-14"},"SXM4927":{"n":"","a":true,"e":"2029-12-14"},"SXM1642":{"n":"","a":true,"e":"2029-12-14"}};
   var KEY = 'shanxiaomi1';
+  var SHARE = 'LB4WTSTLMX';
   var gate = document.getElementById('gate');
   var sub  = document.getElementById('gate-sub');
   var inp  = document.getElementById('gate-pwd');
@@ -183,26 +186,61 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
     return ua.slice(0,48);
   }
 
-  /* ---------- 本地名单：带 5 秒超时，绝不无限等待 ---------- */
-  function loadLocalList(cb){
-    if(typeof fetch!=='function'){ return cb(false); }
-    var to=false;
-    fetch('keys.json?t='+Date.now(), {cache:'no-store'})
+  /* ---------- 名单：云端实时优先，文件兜底；全程超时，绝不无限等待 ---------- */
+  function loadFileList(cb){
+    if(typeof fetch!=='function'){ return cb(null); }
+    var done=false;
+    function fin(m){ if(done) return; done=true; cb(m); }
+    fetch('keys.json?sharecode='+SHARE+'&t='+Date.now(), {cache:'no-store'})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(j){
         var u=(j&&j.users)||[];
-        list={};
+        var m={};
         for(var i=0;i<u.length;i++){
           var it=u[i];
           if(it&&it.pwd){
             var p=norm(it.pwd);
-            if(p) list[p]={name:it.name||'',id:it.id||'',active:it.active!==false,expire:it.expire||''};
+            if(p) m[p]={name:it.name||'',id:it.id||'',active:it.active!==false,expire:it.expire||''};
           }
         }
-        cb(true);
+        fin(m);
       })
-      .catch(function(){ cb(false); });
-    setTimeout(function(){ if(!to){ to=true; cb(false); } }, 5000);
+      .catch(function(){ fin(null); });
+    setTimeout(function(){ fin(null); }, 5000);
+  }
+  function loadCodesCloud(cb){
+    if(cloudState!=='ready'||!cloud){ return cb(null); }
+    try{
+      cloud.database.rpc('fetch_codes').then(function(res){
+        if(!res||res.error||!res.data||!res.data.length){ return cb(null); }
+        var m={};
+        for(var i=0;i<res.data.length;i++){
+          var it=res.data[i];
+          if(it&&it.code){
+            var p=norm(it.code);
+            if(p) m[p]={name:it.label||'',id:'',active:it.active!==false,expire:it.expire||''};
+          }
+        }
+        cb(m);
+      }).catch(function(){ cb(null); });
+    }catch(e){ cb(null); }
+  }
+  function embeddedList(){
+    if(typeof EMBEDDED_CODES!=='object'||!EMBEDDED_CODES) return null;
+    var m={};
+    for(var k in EMBEDDED_CODES){
+      if(!Object.prototype.hasOwnProperty.call(EMBEDDED_CODES,k)) continue;
+      var it=EMBEDDED_CODES[k], p=norm(k);
+      if(p) m[p]={name:it.n||'',id:'',active:it.a!==false,expire:it.e||''};
+    }
+    return Object.keys(m).length? m : null;
+  }
+  function loadList(cb){
+    loadCodesCloud(function(m){ if(m) return cb(m);
+      loadFileList(function(m2){ if(m2) return cb(m2);
+        cb(embeddedList());
+      });
+    });
   }
   function localEntry(code){ return list ? (list[norm(code)]||null) : null; }
 
@@ -363,15 +401,16 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
       checkSaved();
       prefill();
     }
-    loadLocalList(function(ok){
-      listState=1; listOk=ok;
-      if(!ok){ hideErr(); lerr.style.display='block'; }
-      tryAuto();
-    });
     loadSdk(function(ok){
       sdkState=1;
-      if(ok){ initCloud(function(){ tryAuto(); }); }
-      else { tryAuto(); }
+      if(ok){ initCloud(function(){}); }
+      loadList(function(m){
+        listState=1;
+        if(m){ list=m; listOk=true; }
+        else { listOk=false; hideErr(); lerr.style.display='block'; }
+        tryAuto();
+      });
+      tryAuto();
     });
     setTimeout(function(){
       if(!listState){ listState=1; listOk=false; hideErr(); lerr.style.display='block'; }
