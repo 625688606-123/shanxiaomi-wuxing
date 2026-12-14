@@ -110,7 +110,7 @@ body.mobile-only .sx-lead .sx-row{grid-template-columns:1fr}
 #gate button:active{background:#B8952A;}
 #gate .gate-err{color:#8B1A1A;font-size:13px;margin-top:14px;display:none;}
 </style>
-<meta name="theme-color" content="#8B1A1A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="闪小米五行解读"><link rel="manifest" href="manifest.json?v=2"><link rel="apple-touch-icon" href="sxm-ios-icon-180.png?v=20261214"><script>(function(){var L=document.createElement("link");L.rel="apple-touch-icon";L.setAttribute("sizes","180x180");L.href="sxm-ios-icon-180.png?v=20261214";document.head.appendChild(L);})();</script><link rel="icon" type="image/png" sizes="192x192" href="sxm-icon-192.png?v=20261214"><link rel="apple-touch-startup-image" href="app-splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)"><link rel="apple-touch-startup-image" href="app-splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)"><link rel="apple-touch-startup-image" href="app-splash-1125x2436.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3)"><link rel="apple-touch-startup-image" href="app-splash-750x1334.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)"><script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script></head><body class="mobile-only">
+<meta name="theme-color" content="#8B1A1A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="闪小米五行解读"><link rel="manifest" href="manifest.json?v=3"><link rel="apple-touch-icon" href="sxm-ios-icon-180.png?v=20261214"><script>(function(){var L=document.createElement("link");L.rel="apple-touch-icon";L.setAttribute("sizes","180x180");L.href="sxm-ios-icon-180.png?v=20261214";document.head.appendChild(L);})();</script><link rel="icon" type="image/png" sizes="192x192" href="sxm-icon-192.png?v=20261214"><link rel="apple-touch-startup-image" href="app-splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3)"><link rel="apple-touch-startup-image" href="app-splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3)"><link rel="apple-touch-startup-image" href="app-splash-1125x2436.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3)"><link rel="apple-touch-startup-image" href="app-splash-750x1334.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2)"><script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script></head><body class="mobile-only">
 <div id="gate">
   <div class="gate-box">
     <div class="gate-title">闪小米五行解读</div>
@@ -157,12 +157,66 @@ body.mobile-only .sx-lead .sx-row{grid-template-columns:1fr}
   function fail(msg){ hideErr(); err.textContent=msg; err.style.display='block'; inp.value=''; inp.focus(); }
 
   /* ---------- 设备身份 ---------- */
+  function setCookie(name,val,days){
+    try{
+      var d=new Date(); d.setTime(d.getTime()+days*86400000);
+      document.cookie=name+'='+encodeURIComponent(val)+'; expires='+d.toUTCString()+'; path=/; SameSite=Lax';
+    }catch(e){}
+  }
+  function getCookie(name){
+    try{
+      var m=('; '+(document.cookie||'')).match('; '+name+'=([^;]*)');
+      return m? decodeURIComponent(m[1]) : null;
+    }catch(e){ return null; }
+  }
+  function dropCookie(name){
+    try{ document.cookie=name+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax'; }catch(e){}
+  }
+  /* 设备指纹：只用跨容器稳定的特征（平台/屏幕/时区/语言/硬件/系统版本），
+     刻意不含浏览器标识，确保 Safari、桌面图标模式、微信里算出同一个值。 */
+  function fingerprint(){
+    try{
+      var nav=navigator, scr=window.screen||{}, ua=nav.userAgent||'';
+      var tz='';
+      try{ tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||''; }catch(e){}
+      var os='other';
+      if(/iPhone|iPad|iPod/.test(ua)) os='ios';
+      else if(/Android/.test(ua)) os='android';
+      else if(/OpenHarmony|HarmonyOS/.test(ua)) os='harmony';
+      else if(/Macintosh/.test(ua)) os='mac';
+      else if(/Windows/.test(ua)) os='win';
+      var parts=[os, nav.platform||'', scr.width||0, scr.height||0, scr.colorDepth||0,
+                 nav.devicePixelRatio||1, tz, nav.language||'',
+                 (nav.languages? nav.languages.join(','):''), nav.hardwareConcurrency||0,
+                 nav.maxTouchPoints||0];
+      var m=/OS (\d+)_/.exec(ua); if(m) parts.push('osv'+m[1]);
+      var h=5381, str=parts.join('|');
+      for(var i=0;i<str.length;i++){ h=((h<<5)+h+str.charCodeAt(i))>>>0; }
+      return 'fp'+h.toString(36);
+    }catch(e){ return null; }
+  }
   function deviceId(){
-    try{ var v=localStorage.getItem('sx_did'); if(v) return v; }catch(e){}
-    var u=(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID()
-          :(Date.now().toString(36)+Math.random().toString(36).slice(2,10));
-    try{ localStorage.setItem('sx_did',u); }catch(e){}
-    return u;
+    var v=getCookie('sx_did');
+    if(v) return v;
+    try{ v=localStorage.getItem('sx_did'); }catch(e){}
+    if(v) return v;
+    v=fingerprint()||('r'+Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+    setCookie('sx_did',v,400);
+    try{ localStorage.setItem('sx_did',v); }catch(e){}
+    return v;
+  }
+  function saveCode(c){
+    setCookie('sx_code',c,400);
+    try{ localStorage.setItem('sx_code',c); }catch(e){}
+  }
+  function loadCode(){
+    var c=getCookie('sx_code');
+    if(c) return c;
+    try{ return localStorage.getItem('sx_code'); }catch(e){ return null; }
+  }
+  function clearCode(){
+    dropCookie('sx_code');
+    try{ localStorage.removeItem('sx_code'); }catch(e){}
   }
   function inWechat(){
     try{ return /MicroMessenger/i.test(navigator.userAgent||''); }catch(e){ return false; }
@@ -276,7 +330,8 @@ body.mobile-only .sx-lead .sx-row{grid-template-columns:1fr}
     if(cloudState!=='ready'||!cloud){ return done(null,'noconn'); }
     try{
       cloud.database.rpc('redeem_code',{
-        p_code:norm(code), p_device:currentDevice(), p_device_label:deviceLabel()
+        p_code:norm(code), p_device:currentDevice(), p_device_label:deviceLabel(),
+        p_fingerprint:fingerprint()
       }).then(function(res){
         if(res&&res.error) return done(null,'error');
         var row=(res&&res.data&&res.data[0])||null;
@@ -292,8 +347,8 @@ body.mobile-only .sx-lead .sx-row{grid-template-columns:1fr}
   /* ---------- 放行 ---------- */
   function unlock(label, reason){
     who={code:norm(inp.value), name:label||'', id:''};
+    saveCode(who.code);
     try{
-      localStorage.setItem('sx_code',who.code);
       if(label) localStorage.setItem('sx_who',label);
       localStorage.setItem('sx_local_only',reason==='local'?'1':'0');
     }catch(e){}
@@ -357,15 +412,28 @@ body.mobile-only .sx-lead .sx-row{grid-template-columns:1fr}
   }
 
   function checkSaved(){
-    var saved=null;
-    try{ saved=localStorage.getItem('sx_code'); }catch(e){}
-    if(!saved) return;
+    var saved=loadCode();
+    if(saved){ doVerify(saved); return; }
+    /* 存储被完全隔离（微信 → 桌面图标）：用设备指纹在服务端找回上次用的码 */
+    var fp=fingerprint();
+    if(!fp || cloudState!=='ready' || !cloud) return;
+    try{
+      cloud.database.rpc('find_code_by_fingerprint',{p_fingerprint:fp}).then(function(res){
+        if(res&&!res.error&&res.data&&res.data.length&&res.data[0]&&res.data[0].code){
+          var c=norm(res.data[0].code);
+          inp.value=c;
+          doVerify(c);
+        }
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function doVerify(saved){
     var u=localEntry(saved);
-    if(list&&!u){ try{ localStorage.removeItem('sx_code'); }catch(e){} return; }
-    if(u&&!usable(u)){ try{ localStorage.removeItem('sx_code'); }catch(e){} return; }
+    if(list&&!u){ clearCode(); return; }
+    if(u&&!usable(u)){ clearCode(); return; }
     verify(saved, function(res, ok){
       if(ok){ unlock(res.label, res.local?'local':'cloud'); return; }
-      try{ localStorage.removeItem('sx_code'); }catch(e){}
+      clearCode();
       gate.style.display='block';
       fail(res.msg);
     });
